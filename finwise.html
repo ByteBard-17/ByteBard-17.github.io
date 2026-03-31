@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundament — Financial Literacy for Everyone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f0e8;
+    --cream: #ede8da;
+    --gold: #c8a84b;
+    --gold-light: #e8d08a;
+    --sage: #4a6741;
+    --rust: #b85c38;
+    --mist: #d6cfc2;
+    --white: #faf8f4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(245,240,232,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.65;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--paper) !important;
+    opacity: 1 !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: rgba(14,14,14,0.65);
+    max-width: 480px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    padding: 1rem 2.2rem;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+
+  .btn-ghost:hover { opacity: 1; }
+
+  .btn-ghost svg { transition: transform 0.2s; }
+  .btn-ghost:hover svg { transform: translateX(4px); }
+
+  /* ── HERO RIGHT ── */
+  .hero-right {
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.3s forwards;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(200,168,75,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(74,103,65,0.12) 0%, transparent 50%);
+  }
+
+  .hero-chart-wrap {
+    position: relative;
+    z-index: 2;
+    padding: 3rem;
+    width: 100%;
+  }
+
+  .chart-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 2rem;
+  }
+
+  .big-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 5vw, 5rem);
+    font-weight: 900;
+    color: var(--paper);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .big-number-sub {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 3rem;
+  }
+
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.6rem;
+    height: 120px;
+  }
+
+  .bar {
+    flex: 1;
+    border-radius: 2px 2px 0 0;
+    background: rgba(200,168,75,0.25);
+    position: relative;
+    animation: growBar 1s ease-out forwards;
+    transform-origin: bottom;
+  }
+
+  .bar:nth-child(1) { --h: 40%; animation-delay: 0.5s; }
+  .bar:nth-child(2) { --h: 55%; animation-delay: 0.6s; background: rgba(200,168,75,0.35); }
+  .bar:nth-child(3) { --h: 45%; animation-delay: 0.7s; }
+  .bar:nth-child(4) { --h: 70%; animation-delay: 0.8s; background: rgba(200,168,75,0.35); }
+  .bar:nth-child(5) { --h: 60%; animation-delay: 0.9s; }
+  .bar:nth-child(6) { --h: 82%; animation-delay: 1.0s; }
+  .bar:nth-child(7) { --h: 75%; animation-delay: 1.1s; }
+  .bar:nth-child(8) { --h: 90%; animation-delay: 1.2s; background: var(--gold); }
+
+  @keyframes growBar {
+    from { height: 4px; }
+    to { height: var(--h); }
+  }
+
+  .chart-months {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+  }
+
+  .chart-months span {
+    flex: 1;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-cards-row {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .mini-card {
+    flex: 1;
+    background: rgba(245,240,232,0.05);
+    border: 1px solid rgba(245,240,232,0.1);
+    border-radius: 4px;
+    padding: 1rem;
+  }
+
+  .mini-card-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+  }
+
+  .mini-card-label {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-strip {
+    background: var(--gold);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-flex;
+    gap: 3rem;
+    animation: scroll 24s linear infinite;
+  }
+
+  .marquee-inner span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.75;
+  }
+
+  .marquee-inner .dot {
+    color: var(--ink);
+    opacity: 0.3;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { position: relative; }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    background: var(--white);
+  }
+
+  .about-left .section-title {
+    margin-bottom: 1.5rem;
+  }
+
+  .about-left p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(14,14,14,0.6);
+    margin-bottom: 1.2rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 2rem;
+  }
+
+  .stat-block {
+    background: var(--cream);
+    padding: 2rem;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-num span { color: var(--gold); }
+
+  .stat-desc {
+    font-size: 0.82rem;
+    color: rgba(14,14,14,0.5);
+    line-height: 1.5;
+  }
+
+  /* ── COURSES ── */
+  .courses {
+    padding: 8rem 4rem;
+    background: var(--paper);
+  }
+
+  .courses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--mist);
+  }
+
+  .course-card {
+    background: var(--paper);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .course-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .course-card:hover { background: var(--white); }
+  .course-card:hover::before { transform: scaleX(1); }
+
+  .course-level {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    width: fit-content;
+  }
+
+  .level-beginner { background: rgba(74,103,65,0.12); color: var(--sage); }
+  .level-intermediate { background: rgba(200,168,75,0.15); color: #9a7a25; }
+  .level-advanced { background: rgba(184,92,56,0.12); color: var(--rust); }
+
+  .course-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .course-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(14,14,14,0.55);
+    flex: 1;
+  }
+
+  .course-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--mist);
+  }
+
+  .course-duration {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: rgba(14,14,14,0.4);
+    letter-spacing: 0.06em;
+  }
+
+  .course-arrow {
+    width: 32px; height: 32px;
+    border: 1px solid var(--mist);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .course-card:hover .course-arrow {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    padding: 8rem 4rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .how .section-tag { color: var(--gold); }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 5rem;
+    border-left: 1px solid rgba(245,240,232,0.08);
+  }
+
+  .how-step {
+    padding: 2.5rem;
+    border-right: 1px solid rgba(245,240,232,0.08);
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(200,168,75,0.15);
+    line-height: 1;
+    margin-bottom: 2rem;
+    letter-spacing: -0.04em;
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 0.75rem;
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.45);
+    line-height: 1.75;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 8rem 4rem;
+    background: var(--cream);
+  }
+
+  .testimonials-header { text-align: center; margin-bottom: 5rem; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    background: var(--mist);
+  }
+
+  .testimonial {
+    background: var(--white);
+    padding: 2.5rem;
+  }
+
+  .testimonial-stars {
+    color: var(--gold);
+    font-size: 0.85rem;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.2em;
+  }
+
+  .testimonial-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .author-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--paper);
+    flex-shrink: 0;
+  }
+
+  .av1 { background: var(--sage); }
+  .av2 { background: var(--rust); }
+  .av3 { background: #5a6e8a; }
+
+  .author-name {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .author-role {
+    font-size: 0.75rem;
+    color: rgba(14,14,14,0.45);
+  }
+
+  /* ── PRICING ── */
+  .pricing {
+    padding: 8rem 4rem;
+    background: var(--paper);
+  }
+
+  .pricing-header { text-align: center; margin-bottom: 5rem; }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    background: var(--mist);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .price-card {
+    background: var(--white);
+    padding: 2.5rem;
+    position: relative;
+  }
+
+  .price-card.featured {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .price-tag-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: block;
+    color: rgba(14,14,14,0.4);
+  }
+
+  .price-card.featured .price-tag-label { color: rgba(245,240,232,0.4); }
+
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .price-period {
+    font-size: 0.8rem;
+    color: rgba(14,14,14,0.4);
+    margin-bottom: 2rem;
+  }
+
+  .price-card.featured .price-period { color: rgba(245,240,232,0.4); }
+
+  .price-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .price-features li {
+    font-size: 0.88rem;
+    color: rgba(14,14,14,0.65);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .price-card.featured .price-features li { color: rgba(245,240,232,0.65); }
+
+  .price-features li::before {
+    content: '✓';
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .btn-plan {
+    display: block;
+    text-align: center;
+    padding: 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-plan-outline {
+    border: 1px solid var(--mist);
+    color: var(--ink);
+  }
+
+  .btn-plan-outline:hover { border-color: var(--ink); }
+
+  .btn-plan-gold {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  .btn-plan-gold:hover { background: var(--gold-light); }
+
+  .popular-badge {
+    position: absolute;
+    top: -1px; right: 2rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.7rem;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    padding: 7rem 4rem;
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    right: -10%;
+    top: -40%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200,168,75,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--paper);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .cta-title em { color: var(--gold); font-style: italic; }
+
+  .cta-sub {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.45);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(245,240,232,0.08);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .footer-brand .nav-logo { display: block; margin-bottom: 1rem; }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.35);
+    line-height: 1.7;
+    max-width: 240px;
+  }
+
+  .footer-col-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer-links a {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--paper); }
+
+  .footer-bottom {
+    background: var(--ink);
+    border-top: 1px solid rgba(245,240,232,0.06);
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.22);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--paper); }
+  ::-webkit-scrollbar-thumb { background: var(--mist); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Fund<span>ament</span></a>
+  <ul class="nav-links">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#" class="nav-cta">Start Free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-eyebrow">Financial Education · Est. 2021</span>
+    <h1 class="hero-title">Money is a<br><em>language.</em><br>We teach it.</h1>
+    <p class="hero-desc">Fundament turns complex financial concepts into clear, practical knowledge — so you can make confident decisions with your money, every single day.</p>
+    <div class="hero-actions">
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+      <a href="#how" class="btn-ghost">
+        See how it works
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-chart-wrap">
+      <p class="chart-label">Portfolio Growth · Jan–Aug</p>
+      <div class="big-number">+34.7%</div>
+      <p class="big-number-sub">avg. learner portfolio gain after 6 months</p>
+
+      <div class="bars">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+      <div class="chart-months">
+        <span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span>
+        <span>MAY</span><span>JUN</span><span>JUL</span><span>AUG</span>
+      </div>
+
+      <div class="hero-cards-row">
+        <div class="mini-card">
+          <div class="mini-card-val">48K</div>
+          <div class="mini-card-label">Active learners</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-val">92%</div>
+          <div class="mini-card-label">Completion rate</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-val">4.9★</div>
+          <div class="mini-card-label">Avg. rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Budgeting Basics</span><span class="dot">·</span>
+    <span>Stock Market Fundamentals</span><span class="dot">·</span>
+    <span>Debt-Free Living</span><span class="dot">·</span>
+    <span>Compound Interest</span><span class="dot">·</span>
+    <span>Tax Planning</span><span class="dot">·</span>
+    <span>Retirement Strategy</span><span class="dot">·</span>
+    <span>Real Estate Investing</span><span class="dot">·</span>
+    <span>Emergency Funds</span><span class="dot">·</span>
+    <span>Budgeting Basics</span><span class="dot">·</span>
+    <span>Stock Market Fundamentals</span><span class="dot">·</span>
+    <span>Debt-Free Living</span><span class="dot">·</span>
+    <span>Compound Interest</span><span class="dot">·</span>
+    <span>Tax Planning</span><span class="dot">·</span>
+    <span>Retirement Strategy</span><span class="dot">·</span>
+    <span>Real Estate Investing</span><span class="dot">·</span>
+    <span>Emergency Funds</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-left reveal">
+    <span class="section-tag">Our Mission</span>
+    <h2 class="section-title">Financial confidence shouldn't be a privilege.</h2>
+    <p>Most people never received a real financial education. Schools skip it. Banks profit from your confusion. We're here to change that — with honest, jargon-free courses built by educators who actually care.</p>
+    <p>From understanding your first payslip to building a diversified investment portfolio, Fundament meets you exactly where you are.</p>
+  </div>
+  <div class="about-stats reveal">
+    <div class="stat-block">
+      <div class="stat-num">48<span>K</span></div>
+      <div class="stat-desc">Students have completed at least one Fundament course</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">96<span>%</span></div>
+      <div class="stat-desc">Say they feel more confident about money after 30 days</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">120<span>+</span></div>
+      <div class="stat-desc">Lessons crafted by certified financial educators</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">12<span>→</span></div>
+      <div class="stat-desc">Learning paths from complete beginner to advanced investor</div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <div class="courses-header reveal">
+    <div>
+      <span class="section-tag">What We Teach</span>
+      <h2 class="section-title">Courses built for real life.</h2>
+    </div>
+    <a href="#" class="btn-ghost">
+      View all courses
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="courses-grid reveal">
+    <div class="course-card">
+      <span class="course-level level-beginner">● Beginner</span>
+      <h3 class="course-title">Money 101: Your Financial Foundation</h3>
+      <p class="course-desc">Learn how money actually works — income, expenses, taxes, and the habits that separate financially healthy people from everyone else.</p>
+      <div class="course-meta">
+        <span class="course-duration">6 hrs · 14 lessons</span>
+        <span class="course-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <span class="course-level level-beginner">● Beginner</span>
+      <h3 class="course-title">The Smart Budget Blueprint</h3>
+      <p class="course-desc">Build a budget that actually fits your life using proven frameworks like 50/30/20, zero-based budgeting, and envelope methods.</p>
+      <div class="course-meta">
+        <span class="course-duration">4 hrs · 9 lessons</span>
+        <span class="course-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <span class="course-level level-intermediate">◐ Intermediate</span>
+      <h3 class="course-title">Investing Without Fear</h3>
+      <p class="course-desc">Demystify the stock market. Understand ETFs, index funds, compound growth, and how to start investing with whatever you have.</p>
+      <div class="course-meta">
+        <span class="course-duration">8 hrs · 18 lessons</span>
+        <span class="course-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <span class="course-level level-intermediate">◐ Intermediate</span>
+      <h3 class="course-title">Debt Decoded & Destroyed</h3>
+      <p class="course-desc">Understand interest, credit scores, and the debt snowball vs avalanche methods to permanently eliminate what you owe.</p>
+      <div class="course-meta">
+        <span class="course-duration">5 hrs · 11 lessons</span>
+        <span class="course-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <span class="course-level level-intermediate">◐ Intermediate</span>
+      <h3 class="course-title">Tax Strategy for Individuals</h3>
+      <p class="course-desc">Stop overpaying. Learn deductions, tax-advantaged accounts, and year-round strategies to keep more of what you earn.</p>
+      <div class="course-meta">
+        <span class="course-duration">6 hrs · 13 lessons</span>
+        <span class="course-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <span class="course-level level-advanced">■ Advanced</span>
+      <h3 class="course-title">Building Wealth: Long-Term Strategy</h3>
+      <p class="course-desc">From retirement accounts to real estate to passive income — design a complete long-term wealth strategy that works on autopilot.</p>
+      <div class="course-meta">
+        <span class="course-duration">10 hrs · 22 lessons</span>
+        <span class="course-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div style="text-align: center; reveal">
+    <span class="section-tag">The Method</span>
+    <h2 class="section-title" style="color: var(--paper)">Learning that actually sticks.</h2>
+  </div>
+  <div class="how-grid reveal">
+    <div class="how-step">
+      <div class="step-num">01</div>
+      <h3 class="step-title">Assess Your Starting Point</h3>
+      <p class="step-desc">A quick quiz maps your current knowledge and financial situation so we can build a personalised curriculum just for you.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">02</div>
+      <h3 class="step-title">Learn in Bite-Sized Lessons</h3>
+      <p class="step-desc">Short, focused lessons with real-world examples, interactive calculators, and zero unnecessary jargon.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">03</div>
+      <h3 class="step-title">Apply with Action Steps</h3>
+      <p class="step-desc">Each module ends with a concrete action you can take that day — not theory, but real progress on your actual finances.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">04</div>
+      <h3 class="step-title">Track Your Growth</h3>
+      <p class="step-desc">Monitor your financial health score over time. Watch your knowledge and confidence compound just like a well-built portfolio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header reveal">
+    <span class="section-tag">Student Stories</span>
+    <h2 class="section-title">Changed how people think<br>about money.</h2>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"I used to avoid looking at my bank account. Three months into Fundament and I've paid off R18,000 in credit card debt. The debt course genuinely changed my life."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar av1">NK</div>
+        <div>
+          <div class="author-name">Nomsa K.</div>
+          <div class="author-role">Teacher · Johannesburg</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Finally someone explains compound interest in a way that makes sense. I started investing at 27 — I wish I'd found this platform at 20."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar av2">DM</div>
+        <div>
+          <div class="author-name">Dylan M.</div>
+          <div class="author-role">Engineer · Cape Town</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"The tax course alone saved me more than a full year's subscription. And the explanations are so clear — no accounting degree required."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar av3">PL</div>
+        <div>
+          <div class="author-name">Priya L.</div>
+          <div class="author-role">Freelancer · Durban</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header reveal">
+    <span class="section-tag">Simple Pricing</span>
+    <h2 class="section-title">One price. Full access.</h2>
+    <p style="margin-top:1rem; color: rgba(14,14,14,0.55); font-size: 0.95rem;">No upsells, no paywalled lessons. Start free, upgrade when you're ready.</p>
+  </div>
+  <div class="pricing-grid reveal">
+    <div class="price-card">
+      <span class="price-tag-label">Free</span>
+      <div class="price-amount">R0</div>
+      <p class="price-period">forever</p>
+      <ul class="price-features">
+        <li>3 starter lessons</li>
+        <li>Financial health quiz</li>
+        <li>Community access</li>
+        <li>Monthly newsletter</li>
+      </ul>
+      <a href="#" class="btn-plan btn-plan-outline">Get Started Free</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="popular-badge">Most Popular</div>
+      <span class="price-tag-label">Monthly</span>
+      <div class="price-amount" style="color: var(--gold);">R149</div>
+      <p class="price-period">per month, cancel anytime</p>
+      <ul class="price-features">
+        <li>All 120+ lessons</li>
+        <li>Interactive tools & calculators</li>
+        <li>Personalised learning path</li>
+        <li>Progress tracking</li>
+        <li>Monthly live Q&amp;A sessions</li>
+      </ul>
+      <a href="#" class="btn-plan btn-plan-gold">Start 7-Day Free Trial</a>
+    </div>
+
+    <div class="price-card">
+      <span class="price-tag-label">Annual</span>
+      <div class="price-amount">R999</div>
+      <p class="price-period">per year · save 44%</p>
+      <ul class="price-features">
+        <li>Everything in Monthly</li>
+        <li>Certificate of completion</li>
+        <li>1-on-1 coaching session</li>
+        <li>Early access to new courses</li>
+      </ul>
+      <a href="#" class="btn-plan btn-plan-outline">Get Annual Access</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="reveal">
+    <h2 class="cta-title">Your financial future<br>starts with a single<br><em>lesson.</em></h2>
+    <p class="cta-sub">Join 48,000 learners already building a better relationship with money.</p>
+  </div>
+  <div class="reveal">
+    <a href="#" class="btn-primary" style="font-size: 1rem; padding: 1.1rem 2.5rem;">Begin for Free →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo" style="color: var(--paper);">Fund<span>ament</span></a>
+    <p class="footer-tagline">Financial literacy education for everyone — wherever you are, whatever you earn.</p>
+  </div>
+  <div>
+    <p class="footer-col-title">Learn</p>
+    <ul class="footer-links">
+      <li><a href="#">All Courses</a></li>
+      <li><a href="#">Learning Paths</a></li>
+      <li><a href="#">Live Sessions</a></li>
+      <li><a href="#">Certificates</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title">Company</p>
+    <ul class="footer-links">
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Our Educators</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Careers</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title">Support</p>
+    <ul class="footer-links">
+      <li><a href="#">Help Centre</a></li>
+      <li><a href="#">Community</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">© 2026 Fundament Financial Education (Pty) Ltd. All rights reserved.</span>
+  <span class="footer-copy">Made with purpose · South Africa</span>
+</div>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = `${i * 0.05}s`;
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth active nav link
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    sections.forEach(sec => {
+      if (scrollY >= sec.offsetTop - 100) {
+        document.querySelectorAll('.nav-links a').forEach(a => a.style.opacity = '0.65');
+        const link = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+        if (link) link.style.opacity = '1';
+      }
+    });
+  });
+</script>
+</body>
+</html>
